@@ -16,6 +16,23 @@ class HomeScreen extends StatelessWidget {
       body: Column(
         children: [
           AddPatientWidget(),
+
+          Padding(                                                   //
+            padding: const EdgeInsets.all(8),
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: 'Search by name or disease or age',
+                prefixIcon: const Icon(Icons.search),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              onChanged: (value) {
+                controller.searchQuery.value = value;
+              },
+            ),
+          ),
+
           Expanded(child: PatientListWidget()),
         ],
       ),

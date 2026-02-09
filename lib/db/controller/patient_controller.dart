@@ -5,15 +5,18 @@ import '../model/patient_model.dart';
 class PatientController extends GetxController {
   final RxList<PatientModel> patientList = <PatientModel>[].obs;
   final RxBool isLoading = false.obs;
+  RxString searchQuery = ''.obs;
+
 
   late Box<PatientModel> patientBox;
 
   @override
   void onInit() {
     super.onInit();
-    patientBox = Hive.box<PatientModel>('patient_db');
+    patientBox = Hive.box<PatientModel>('patient_db_v2');
     getAllPatients();
   }
+
 
   Future<void> addPatient(PatientModel patient) async {
     isLoading.value = true;
@@ -28,6 +31,8 @@ class PatientController extends GetxController {
     isLoading.value = false;
   }
 
+
+
   void getAllPatients() {
     patientList.assignAll(patientBox.values.toList());
   }
@@ -37,22 +42,31 @@ class PatientController extends GetxController {
     getAllPatients();
   }
 
+
+
   Future<void> updatePatient(int id, PatientModel patient) async {
     await patientBox.put(id, patient);
     getAllPatients();
   }
 
-  void searchPatient(String query) {
-    if (query.isEmpty) {
-      getAllPatients();
-    } else {
-      patientList.assignAll(
-        patientBox.values.where(
-          (p) => p.name.toLowerCase().contains(query.toLowerCase()),
-        ),
-      );
-    }
+  List<PatientModel> get filteredPatients {
+  if (searchQuery.value.isEmpty) {
+    return patientList;
+  } else {
+    return patientList.where((patient) {
+      return patient.name
+          .toLowerCase()
+          .contains(searchQuery.value.toLowerCase()) ||
+          patient.disease
+              .toLowerCase()
+              .contains(searchQuery.value.toLowerCase()) ||
+              patient.age
+                  .toLowerCase()
+                  .contains(searchQuery.value.toLowerCase());
+    }).toList();
   }
+}
 
   
+
 }

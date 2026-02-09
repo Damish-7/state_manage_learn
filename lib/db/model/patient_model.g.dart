@@ -21,13 +21,14 @@ class PatientModelAdapter extends TypeAdapter<PatientModel> {
       name: fields[1] as String,
       age: fields[2] as String,
       disease: fields[3] as String,
+      phone: fields[4] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, PatientModel obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -35,7 +36,9 @@ class PatientModelAdapter extends TypeAdapter<PatientModel> {
       ..writeByte(2)
       ..write(obj.age)
       ..writeByte(3)
-      ..write(obj.disease);
+      ..write(obj.disease)
+      ..writeByte(4)
+      ..write(obj.phone);
   }
 
   @override

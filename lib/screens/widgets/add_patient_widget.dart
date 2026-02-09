@@ -9,6 +9,7 @@ class AddPatientWidget extends StatelessWidget {
   final nameController = TextEditingController();
   final ageController = TextEditingController();
   final diseaseController = TextEditingController();
+  final phoneController = TextEditingController();
 
   final PatientController controller = Get.find();
 
@@ -18,11 +19,14 @@ class AddPatientWidget extends StatelessWidget {
       padding: const EdgeInsets.all(10),
       child: Column(
         children: [
+
           TextField(controller: nameController, decoration: const InputDecoration(labelText: "Name")),
           const SizedBox(height: 8),
           TextField(controller: ageController, decoration: const InputDecoration(labelText: "Age")),
           const SizedBox(height: 8),
           TextField(controller: diseaseController, decoration: const InputDecoration(labelText: "Disease")),
+          const SizedBox(height: 12),
+          TextField(controller: phoneController, decoration: const InputDecoration(labelText: "Phone nummber")),
           const SizedBox(height: 12),
 
           Obx(() => ElevatedButton(
@@ -34,11 +38,13 @@ class AddPatientWidget extends StatelessWidget {
                         name: nameController.text.trim(),
                         age: ageController.text.trim(),
                         disease: diseaseController.text.trim(),
+                        phone: phoneController.text.trim(),
                       ),
                     );
                     nameController.clear();
                     ageController.clear();
                     diseaseController.clear();
+                    phoneController.clear();
                   },
             child: controller.isLoading.value
                 ? const SizedBox(
@@ -51,5 +57,7 @@ class AddPatientWidget extends StatelessWidget {
         ],
       ),
     );
+
+    
   }
 }

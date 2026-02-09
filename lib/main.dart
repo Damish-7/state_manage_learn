@@ -13,7 +13,7 @@ Future<void> main() async {
     Hive.registerAdapter(PatientModelAdapter());
   }
 
-  await Hive.openBox<PatientModel>('patient_db');
+  await Hive.openBox<PatientModel>('patient_db_v2');
 
   runApp(const MyApp());
 }

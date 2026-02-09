@@ -17,10 +17,14 @@ class PatientModel {
   @HiveField(3)
   final String disease;
 
+  @HiveField(4)
+  final String? phone;
+
   PatientModel({
     this.id,
     required this.name,
     required this.age,
     required this.disease,
+    this.phone,
   });
 }
